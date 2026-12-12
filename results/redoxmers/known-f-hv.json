@@ -1,0 +1,14 @@
+{
+  "dataset": "Redoxmers",
+  "scope": "f fully known, same greedy HV and reference rule as DOCKSTRING diagnostic",
+  "n": 1408,
+  "n_pareto": 22,
+  "hv_selected_ids": [
+    693,
+    659,
+    85
+  ],
+  "u_star": 0.9462715598711644,
+  "M1_regret": 0.052497859827566606,
+  "M3_regret": 0.0008898567960914372
+}

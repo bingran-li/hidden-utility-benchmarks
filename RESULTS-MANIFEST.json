@@ -1,0 +1,10 @@
+{
+  "results/dockstring-probe9/landscape.json": "ee78a6585ff2d41f8a8c025ad932cf4508cc36df002c368347ac6b7e627476aa",
+  "results/dockstring-probe9/replicates.csv": "0d971f461babbb8d40db2ae8162304ae16073a89ce370e8fba64393bfee104b5",
+  "results/dockstring-probe9/summary.json": "8d0b6d7e05570f9c24b2ee5237b1f3655ee25ab8905f5e13a4868d64c97ff522",
+  "results/redoxmers/known-f-hv.json": "2633ea17e385168c1557f1400a8b3bfb68d6f0d516ce36e920338193d9e46e03",
+  "results/redoxmers/replicates.csv": "f1bd6235a9a72b67007312bee084d4ef360288b248a1a5507f7d02cc38160199",
+  "results/redoxmers/summary.json": "eea502170ca72c84bffa147fa21451140f420dff4de6fefb55fa4e0c09065927",
+  "results/redoxmers-ablation/replicates.csv": "e85e52601fe31c02808d9c87517fc29ed83c8ccd6ed314126a6edf6e14907e3e",
+  "results/redoxmers-ablation/summary.json": "c056a43d78c9f8deb58c2ff4c96b7720071725223317cf1a2d92b0e3148f6768"
+}

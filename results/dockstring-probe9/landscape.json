@@ -1,0 +1,144 @@
+{
+  "dataset": "DOCKSTRING probe9 (diagnostic pilot)",
+  "n": 260146,
+  "k": 9,
+  "attributes": [
+    "JAK2",
+    "IGF1R",
+    "KIT",
+    "LCK",
+    "MAPK14",
+    "MAPKAPK2",
+    "MET",
+    "PTK2",
+    "SRC"
+  ],
+  "directions": [
+    "min",
+    "max",
+    "max",
+    "max",
+    "max",
+    "max",
+    "max",
+    "max",
+    "max"
+  ],
+  "n_pareto": 3195,
+  "u_max": 0.8415498060012561,
+  "u_pareto": {
+    "min": 0.02552078692849107,
+    "q25": 0.3094520795608946,
+    "median": 0.5489591714022185,
+    "q75": 0.643044820468442,
+    "max": 0.8415498060012561
+  },
+  "u_all": {
+    "min": 0.02552078692849107,
+    "q25": 0.3430410911172652,
+    "median": 0.4211132748492983,
+    "q75": 0.49110464061817416,
+    "max": 0.8415498060012561
+  },
+  "top3_on_pareto": [
+    true,
+    true,
+    true
+  ],
+  "pareto_within": {
+    "0.01": 3,
+    "0.02": 4,
+    "0.05": 14,
+    "0.1": 107,
+    "0.2": 812
+  },
+  "all_within": {
+    "0.01": 3,
+    "0.02": 4,
+    "0.05": 14,
+    "0.1": 122,
+    "0.2": 3431
+  },
+  "pareto_frac_below_half_max": 0.330829420970266,
+  "label": "diagnostic pilot",
+  "calibration": {
+    "median": [
+      -8.4,
+      -8.0,
+      -8.1,
+      -8.1,
+      -7.9,
+      -8.0,
+      -8.4,
+      -8.2,
+      -8.1
+    ],
+    "scale_half_iqr": [
+      0.6000000000000001,
+      0.5999999999999996,
+      0.7500000000000004,
+      0.6499999999999995,
+      0.6000000000000001,
+      0.5999999999999996,
+      0.7499999999999996,
+      0.6000000000000005,
+      0.6500000000000004
+    ],
+    "alpha": 0.5,
+    "status": "relative-screening modeling assumptions, not activity thresholds"
+  },
+  "excluded_nonfinite": 9,
+  "total_rows": 260155,
+  "data_sha256": "470da2f341a8be3ef384612a3aa8f993447a8b39d75918fb09d2189e46fa6843",
+  "pareto_verification": "all excluded rows have directly validated front dominance witness; survivors checked pairwise independently with NumPy",
+  "hv_greedy_source_rows": [
+    211931,
+    18961,
+    283
+  ],
+  "hv_standardization": "full eligible table sample std; reference=max+0.1",
+  "utility_family": {
+    "0.3333333333333333": {
+      "u_star": 0.8285850553889754,
+      "M1_regret": 0.582041468848254,
+      "M3_regret": 0.19667412104302162,
+      "M1_u": 0.24654358654072145,
+      "M3_u": 0.6319109343459538
+    },
+    "0.5": {
+      "u_star": 0.8415498060012561,
+      "M1_regret": 0.7185626375354316,
+      "M3_regret": 0.331154905384033,
+      "M1_u": 0.12298716846582447,
+      "M3_u": 0.510394900617223
+    },
+    "0.6666666666666666": {
+      "u_star": 0.8642804835438413,
+      "M1_regret": 0.802928883125135,
+      "M3_regret": 0.4520341677783243,
+      "M1_u": 0.061351600418706374,
+      "M3_u": 0.41224631576551707
+    }
+  },
+  "wall_seconds": 4.905497074127197,
+  "hv_markers": [
+    {
+      "pick": 1,
+      "source_row": 211931,
+      "utility": 0.12298716846582447,
+      "front_utility_rank": 2945
+    },
+    {
+      "pick": 2,
+      "source_row": 18961,
+      "utility": 0.510394900617223,
+      "front_utility_rank": 1846
+    },
+    {
+      "pick": 3,
+      "source_row": 283,
+      "utility": 0.053923494217011245,
+      "front_utility_rank": 3143
+    }
+  ]
+}

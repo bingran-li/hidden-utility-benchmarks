@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.env
+.env.*
+config.toml
+connection*.json
+known_hosts*
+*.pem
+*.key
+# Keep raw data, molecular features, logs and checkpoints out of Git.
+data/
+prepared/
+private.npz
+features.npy
+*.checkpoint
+*.jsonl
+*.bin
+runs/

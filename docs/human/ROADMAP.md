@@ -1,0 +1,13 @@
+# Scaling proposal
+
+**Audience: human collaborators. Status: proposal, not completed experiments or authorization to launch them.** Current Redoxmers and probe9 are development cases; neither is untouched held-out evaluation.
+
+1. **Define capabilities and tracks.** Separate known-attribute preference/shortlist selection from finite-budget property search plus preference feedback. Measure when preference information helps, is unnecessary or misleads.
+2. **Build a coverage matrix.** Span domains, discrete/continuous/molecular representations, output count and correlation, linear/threshold/bottleneck/interaction preferences, and feedback informativeness. Start with 4–6 independently sourced environments and 3–5 justified contexts per environment; these are planning targets, not existing assets.
+3. **Write task cards before inspecting method performance.** Declare decision owner/use, attributes/directions, context C, utility evidence and assumptions, legal feedback, budgets, metrics and uncertainty/sensitivity families. Distinguish elicited preferences, external criteria, expert constructions and synthetic assumptions.
+4. **Review independently.** Check scientific rationale, orientation/units, validity, access boundaries and scoring. Use fixed diagnostic baselines to identify defects and difficulty strata—not to admit only tasks where EI-UU wins. Retain easy/no-feedback-needed controls.
+5. **Split by task family/environment.** Development for design; validation for configuration; frozen hidden test families for final evaluation. Random molecule or seed splits alone do not establish task generalization. Keep hidden utility parameters in an evaluator service; define exactly what C reveals.
+6. **Standardize execution and statistics.** Shared initial designs, paired seeds, budgets/M grids, frozen failure rules and all-repetition reporting. Pair within tasks; summarize across independent task families with appropriate hierarchical uncertainty. Extra seeds and same-library utility variants are not independent domains.
+7. **Release a small audited core plus versioned extensions.** Task cards, tests, hashes, aggregate outputs, limitations and stable versions precede a leaderboard. Preserve prior releases and avoid silent changes to tasks or rankings.
+
+Methodological references: [HELM scenario/metric coverage](https://arxiv.org/abs/2211.09110), [BIG-bench task documentation and review](https://github.com/google/BIG-bench/blob/main/docs/doc.md), [COCO optimization instances/targets](https://arxiv.org/abs/1603.08785). These inspire process; they do not validate our scientific utility choices.

@@ -1,0 +1,75 @@
+{
+  "label": "pilot",
+  "diagnostic_only": true,
+  "verified": 80,
+  "failed": 0,
+  "means": {
+    "S0R0": {
+      "regret": 0.0024958554840687984,
+      "search_loss": 0.0,
+      "select_loss": 0.0024958554840687984
+    },
+    "S0R1": {
+      "regret": 0.019450776562075316,
+      "search_loss": 0.0,
+      "select_loss": 0.019450776562075316
+    },
+    "S1R0": {
+      "regret": 0.010103577419376425,
+      "search_loss": 0.009614156181526256,
+      "select_loss": 0.0004894212378501684
+    },
+    "S1R1": {
+      "regret": 0.021132622450440324,
+      "search_loss": 0.009614156181526256,
+      "select_loss": 0.011518466268914068
+    }
+  },
+  "comparisons": {
+    "search_effect_R0": {
+      "mean_diff": 0.00760772193530756,
+      "ci95": [
+        -0.0009875399428179276,
+        0.01717738527702925
+      ]
+    },
+    "search_effect_R1": {
+      "mean_diff": 0.0016818458883649744,
+      "ci95": [
+        -0.007887817453356715,
+        0.011296002069891236
+      ]
+    },
+    "recommend_effect_S0": {
+      "mean_diff": 0.01695492107800639,
+      "ci95": [
+        0.007296272056675557,
+        0.027498985883324285
+      ]
+    },
+    "recommend_effect_S1": {
+      "mean_diff": 0.011029045031063806,
+      "ci95": [
+        0.002402428792355471,
+        0.020719048412977486
+      ]
+    },
+    "both_vs_neither": {
+      "mean_diff": 0.018636766966371364,
+      "ci95": [
+        0.006531196312880488,
+        0.030742337619862243
+      ]
+    },
+    "interaction": {
+      "mean_diff": -0.005925876046942585,
+      "ci95": [
+        -0.017533327995465826,
+        0.005370126022948651
+      ]
+    }
+  },
+  "rng": "evaluation-indexed common random numbers",
+  "schedule": "per-seed original ON query times fixed; query objects adaptive KG",
+  "caution": "S changes evaluation trajectory and therefore future query objects/posterior; not a pure direct search effect. Not original algorithm ranking."
+}

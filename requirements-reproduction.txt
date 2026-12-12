@@ -1,0 +1,9 @@
+# Reproduction environment used for the reported CPU pilots (Python 3.12).
+# Prefer pyproject.toml's compatible ranges if these exact wheels are unavailable.
+numpy==2.5.5
+scipy==1.18.1
+torch==2.15.0
+botorch==0.18.1
+gpytorch==1.15.2
+pytest>=9
+# Optional: rdkit==2026.9.3, only for molecular feature preparation.

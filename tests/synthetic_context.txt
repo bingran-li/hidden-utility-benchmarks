@@ -1,0 +1,3 @@
+Synthetic screening task for software tests only.
+Prefer a small wavelength deviation, a lower reduction potential, and a lower solvation free energy.
+The reference potential scale is 2.04 V. No experimental measurements or molecule identities are supplied.

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hidden-utility-benchmarks"
+version = "0.1.0"
+description = "Research pilots for preference-aware finite-library optimization and shortlist selection"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "scipy>=1.14", "torch>=2.5", "botorch>=0.12", "gpytorch>=1.13"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+chem = ["rdkit>=2024.9"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bench*", "verifier*", "methods*", "algorithms*", "pilot*", "dockstring_pilot*", "d_cpu*"]
+exclude = ["*tests*", "results*", "docs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "methods_tests", "dockstring_pilot", "d_cpu", "landscape"]
+pythonpath = [".", "landscape"]
