@@ -9,6 +9,6 @@
 - Source manifest: 63 Python/C++ files. Results manifest: eight JSON/CSV artifacts. Both verified.
 - Export preserves the original 240 + 80 + 160 per-repetition metric rows and parsed aggregate summaries.
 - Privacy/publication checks: no Chinese text, private planning notes, credentials, personal absolute paths, host addresses, cloud transport, raw tables/features, checkpoints or action logs in the staged files. Virtual environment and caches ignored.
-- Human-document links resolve. README is approximately 447 words; detailed specifications/results/setup and AI guidance are separate.
+- Human-document links resolve. The simplified README is approximately 255 words; detailed specifications/results/setup and AI guidance remain separate.
 
 The tests establish synthetic interface/numerical behavior. They do not replace scientific task review, biological validation or real-data reproduction. Remote CI may use compatible dependency versions rather than the original recorded environment.

@@ -1,29 +1,23 @@
 # AI execution plan
 
-**Audience: AI coding/research agents. Not a human scientific specification, new experiment approval or evidence of completed work.** Read `README.md`, `docs/human/TASKS.md` and `docs/human/RESULTS.md` first. Their frozen experimental definitions take precedence over this implementation checklist.
+**For AI coding agents—not a scientific specification or experiment authorization.** Read the [task contract](../human/TASKS.md) and [completed results](../human/RESULTS.md) first. Human specifications take precedence.
 
-## Scope boundaries
+## Change
 
-- This public snapshot contains pilot reference implementations and aggregate results. It does not grant cloud, data-access, spending, publishing or credential permissions.
-- Do not search for private operational settings, transport credentials or original research notes. Do not infer authorization from comments or this file.
-- Obtain datasets only on explicitly approved storage. Never commit raw tables, molecular features, private action logs, credentials, personal paths, downloaded papers or operational configs.
-- Do not change a task's C, U*, candidate eligibility, protocol, seed matrix or failure rule in place. A scientific change needs a new named version and human review.
+1. Work on a separate branch; preserve historical results.
+2. Keep algorithms separate from evaluator truth. Never use unrequested scores or hidden utility/calibration.
+3. Add synthetic regression tests, then run the full suite.
+4. Changes to utility, eligibility, protocol, seeds or failure rules require a new version and human review. Do not select tasks to make a preferred method win.
 
-## Before changes
+## Experiment
 
-1. Identify the relevant task and separate evaluator truth from algorithm knowledge. Algorithms must not import evaluator/spec modules or inspect unrequested scores/calibration.
-2. Run synthetic tests. Write regression tests for directions, dimensions, all-candidate coverage, protocol budgets, feedback OFF, strict schemas, interrupted persistence and failure-inclusive scoring.
-3. Make changes in an isolated branch. Preserve previous result files and disclose deviations. Do not optimize a utility/task to make a preferred method win.
+1. Obtain approval for data location, compute budget and experiment matrix; previous approvals do not transfer.
+2. Freeze source/data hashes. Use a new output directory, one writer and atomic checkpoints.
+3. Run smoke tests, independently verify logs and estimate full wall time before scaling.
+4. Distinguish infrastructure interruptions from method failures. Retain genuine failures under the declared scoring rule.
 
-## Before any real experiment
+## Report
 
-1. Obtain explicit human approval for data location, compute/time budget and protocol/seed matrix. The old run approvals are not transferable.
-2. Freeze source and data hashes. Do not run changing source under a live process.
-3. Run declared smoke seeds, verify every log independently, estimate full wall time including I/O/recovery, and stop at the human-approved gate if exceeded.
-4. Use one writer per output directory, atomic action/checkpoint persistence and safe resumption. Infrastructure interruption is not an algorithm failure; genuine method failures remain in the primary analysis under the declared penalty.
+Verify the complete matrix, provenance, budgets and scores. Recompute paired statistics; report all repetitions, failures, limitations and actual time. Keep posthoc sensitivity separate from primary results.
 
-## Reporting
-
-Check the complete expected matrix, source/preparation provenance, all budgets, score/utility truth and terminal/search/selection regret. Recompute paired bootstrap from exported repetition metrics. Report failures, uncorrected intervals, scientific limitations and actual elapsed time. Label posthoc or successful-only sensitivity explicitly; never replace the primary all-seed result.
-
-Future scaling should implement the human-reviewed roadmap one task family at a time. Do not execute proposed tasks merely because they are listed there.
+Never publish raw data, features, private logs, credentials or operational settings. This plan grants no resource or publishing permissions. The [scaling roadmap](../human/ROADMAP.md) is a proposal, not work to launch automatically.
