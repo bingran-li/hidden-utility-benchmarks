@@ -77,6 +77,49 @@ def make_utility(ys, data_sha):
     return u, (lo, hi)
 
 
+def scenario_utility(ys, spec):
+    """Independent replay of the frozen landscapes/1 definitions on table rows."""
+    low = list(map(min, zip(*ys)))
+    high = list(map(max, zip(*ys)))
+    name = spec.get("scenario")
+    if spec != {"version": "redoxmers-landscapes/1", "scenario": name,
+                "low": low, "high": high} or any(a >= b for a, b in zip(low, high)):
+        raise Fail("scenario version or calibration differs")
+    targets = {"near": (.07, .18, .35), "shallow": (.10, .20, .34),
+               "transition": (.16, .25, .45), "central": (.32, .42, .60),
+               "deep": (.50, .60, .72)}
+    scales = {"localized-e": (.08, .11, .38), "localized-g": (.17, .20, .12)}
+    if name not in ("aligned", *scales, *targets, "bimodal", "diffuse", "interaction"):
+        raise Fail("unknown scenario")
+
+    def normalize(y):
+        return tuple((y[j] - low[j]) / (high[j] - low[j]) for j in range(3))
+
+    # Check the simultaneous improvement against every row, without a skyline routine.
+    rows = [normalize(y) for y in ys] if name == "aligned" else []
+
+    def u(y):
+        z = normalize(y)
+        d, e, g = z
+        if name == "aligned":
+            return math.exp(-max(min(d - a, e - b, g - c) for a, b, c in rows) / .08)
+        if name in scales:
+            a, b, c = scales[name]
+            loss = max(d / a, e / b, g / c) ** 2
+        elif name in targets:
+            loss = (math.dist(z, targets[name]) / .085) ** 2
+        elif name == "bimodal":
+            loss = min(math.dist(z, (.05, .09, .34)) / .085,
+                       math.dist(z, (.48, .55, .70)) / .06) ** 2
+        elif name == "diffuse":
+            nearest = tuple(max(t - .20, min(t + .20, x)) for x, t in zip(z, targets["central"]))
+            loss = (math.dist(z, nearest) / .12) ** 2
+        else:
+            loss = ((g - .25 - .9*d*d - .4*e) / .03) ** 2 + ((d + e - .75) / .12) ** 2
+        return math.exp(-loss / 2)
+    return u
+
+
 def close(a, b) -> bool:
     if isinstance(a, bool) or isinstance(b, bool) or a is None or b is None:
         return a == b and type(a) is type(b)
@@ -244,7 +287,7 @@ def check_public(pub, header, options, cats, context_text, errors):
         errors.append("public_info_sha256 mismatch")
 
 
-def verify(log_path, data_dir, context_path=None, require_standard=False) -> dict:
+def verify(log_path, data_dir, context_path=None, require_standard=False, *, expected_scenario=None) -> dict:
     errors, scores = [], None
     options, cats, ys, data_sha = read_table(Path(data_dir))
     util, g_range = make_utility(ys, data_sha)
@@ -259,11 +302,21 @@ def verify(log_path, data_dir, context_path=None, require_standard=False) -> dic
     inst = header["instance"]
     if inst["data_sha256"] != data_sha:
         errors.append("log data_sha256 differs from the table given to the verifier")
-    if [inst["utility"]["g_min"], inst["utility"]["g_max"]] != list(g_range):
-        errors.append("logged U* G range differs")
-    for key, val in (("d_window", 25.0), ("d_sigma", 25.0), ("e_mid", 2.04), ("e_slope", 0.10)):
-        if inst["utility"].get(key) != val:
-            errors.append(f"logged U* constant {key} differs from §7.3")
+    spec = inst["utility"]
+    scenario = spec.get("scenario", "original")
+    if expected_scenario is not None and scenario != expected_scenario:
+        errors.append("unexpected utility scenario")
+    if "scenario" in spec or "version" in spec:
+        try:
+            util = scenario_utility(ys, spec)
+        except Fail as exc:
+            return {"ok": False, "errors": [str(exc)], "recomputed_scores": None}
+    else:
+        if [spec.get("g_min"), spec.get("g_max")] != list(g_range):
+            errors.append("logged U* G range differs")
+        for key, val in (("d_window", 25.0), ("d_sigma", 25.0), ("e_mid", 2.04), ("e_slope", 0.10)):
+            if spec.get(key) != val:
+                errors.append(f"logged U* constant {key} differs from §7.3")
     proto = header["protocol"]
     claimed = header["protocol_standard"]
     actual = proto == STANDARD.get(proto.get("name"))
@@ -342,7 +395,7 @@ def verify(log_path, data_dir, context_path=None, require_standard=False) -> dic
             errors.append("logged scores differ from recomputation")
         if abs(scores["search_loss"] + scores["select_loss"] - scores["regret"]) > TOL:
             errors.append("loss decomposition does not sum to regret")
-    return {"ok": not errors, "errors": errors, "label": "pilot",
+    return {"ok": not errors, "errors": errors, "label": "pilot", "scenario": scenario,
             "recomputed_scores": scores}
 
 
@@ -350,12 +403,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", required=True, nargs="+")
     ap.add_argument("--data-dir", required=True)
+    ap.add_argument("--scenario", help="require a specific scenario, including original")
     ap.add_argument("--context")
     ap.add_argument("--require-standard", action="store_true")
     a = ap.parse_args(argv)
     ok, reps = True, []
     for log in a.log:
-        rep = verify(log, a.data_dir, a.context, a.require_standard)
+        rep = verify(log, a.data_dir, a.context, a.require_standard, expected_scenario=a.scenario)
         ok &= rep["ok"]
         reps.append(rep)
         print(json.dumps({"log": log, **rep}, ensure_ascii=False))

@@ -19,6 +19,10 @@ Both pilots use 20 paired seeds, 60 attribute evaluations and a final shortlist 
 
 These are exploratory results under constructed screening utilities—not biological validation or a claim that one method always wins. No LLM experiment is included.
 
+## Redoxmers utility landscapes
+
+The [landscape report and run instructions](docs/human/REDOXMERS_LANDSCAPES.md) compare the original utility with 11 synthetic scenarios on the same 1,408 designs. The top designs range from the Pareto front to layers 19–23. The pilot results above use the original utility.
+
 ## Read or run
 
 - **For people:** [Tasks](docs/human/TASKS.md) · [Setup and code map](docs/human/USAGE.md) · [Scaling proposal](docs/human/ROADMAP.md)

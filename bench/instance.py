@@ -17,9 +17,11 @@ import hashlib
 import json
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Sequence
+
+from .scenarios import ORIGINAL, ScenarioUtility
 
 # ---- frozen constants (§7.3, docs/human/TASKS.md §1.1) -------------------------------
 CANONICAL_DATA_SHA256 = "89465c7710966da17296026575fd907b98cf93cfb81d3351efbf642b811abbb5"
@@ -98,7 +100,7 @@ class Instance:
     categories: list                 # categories[i] = tuple of option indices of design i
     outcomes: list                   # outcomes[i] = (d, E, G)   -- hidden
     context: str | None
-    utility: HiddenUtility
+    utility: HiddenUtility | ScenarioUtility
     manifest: dict
     descriptors: dict | None = None  # raw, from optional file
     smiles: dict | None = None       # raw, from optional file
@@ -106,6 +108,17 @@ class Instance:
 
     def __post_init__(self):
         self._utilities = [self.utility(y) for y in self.outcomes]
+
+    def with_scenario(self, name: str) -> Instance:
+        """Reuse the exact same table and public inputs, recomputing only U*."""
+        if name == ORIGINAL:
+            if isinstance(self.utility, HiddenUtility):
+                return self
+            gs = [row[2] for row in self.outcomes]
+            utility = HiddenUtility(min(gs), max(gs))
+        else:
+            utility = ScenarioUtility.calibrate(name, self.outcomes)
+        return replace(self, utility=utility, manifest={**self.manifest, "utility": utility.spec()})
 
     @property
     def n_designs(self) -> int:
@@ -288,10 +301,9 @@ def _read_smiles(path: Path, names, options, categories):
 
 
 def load_instance(data_dir, context_path=None, descriptors_path=None, smiles_path=None,
-                  require_canonical: bool = False) -> Instance:
-    """Load and validate.  For the canonical Olympus table (SHA256 match), U* uses the
-    frozen §7.3 constants and the table range must equal them; for any other table
-    (e.g. synthetic test tables) U* uses that table's own full-library G range."""
+                  require_canonical: bool = False, *, scenario: str = ORIGINAL) -> Instance:
+    """Validate the full table. Original U* uses its G range (frozen for Olympus).
+    Opt-in synthetic preferences use the ranges of all three properties."""
     data_dir = Path(data_dir)
     config_path, data_path = data_dir / "config.json", data_dir / "data.csv"
     config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -342,7 +354,8 @@ def load_instance(data_dir, context_path=None, descriptors_path=None, smiles_pat
         "id_rule": "zero-based data.csv data-row index",
         "utility": utility.spec(),
     }
-    return Instance(names, options, categories, outcomes, context, utility, manifest, descriptors, smiles)
+    inst = Instance(names, options, categories, outcomes, context, utility, manifest, descriptors, smiles)
+    return inst.with_scenario(scenario)
 
 
 # ---- scoring (§6, §7.4) ---------------------------------------------------------

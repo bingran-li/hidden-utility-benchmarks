@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def manifest(paths):
-    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
+    return {p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');a=parser.parse_args()
@@ -18,5 +18,5 @@ def main():
         if a.check:
             assert json.loads(path.read_text())==current,name+' does not match; do not reuse old output logs'
             print('verified',name,len(files))
-        else:path.write_text(json.dumps(current,indent=2)+'\n');print('wrote',name,len(files))
+        else:path.write_text(json.dumps(current,indent=2)+'\n',newline='\n');print('wrote',name,len(files))
 if __name__=='__main__':main()

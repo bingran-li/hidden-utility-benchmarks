@@ -21,6 +21,7 @@ import traceback
 from pathlib import Path
 
 from .instance import Instance, load_instance, score_episode
+from .scenarios import ORIGINAL, SCENARIOS
 from .protocol import (ALTERNATING, MULTISTAGE, STANDARD_CONFIGS, Switches, config_to_json,
                        is_standard, make_session, public_info)
 
@@ -144,6 +145,7 @@ def load_algorithm(spec: str, seed: int):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Run redoxmers v2 episodes (PILOT).")
     p.add_argument("--data-dir", required=True)
+    p.add_argument("--scenario", choices=SCENARIOS, default=ORIGINAL)
     p.add_argument("--context", default=None)
     p.add_argument("--descriptors", default=None)
     p.add_argument("--smiles", default=None)
@@ -159,7 +161,8 @@ def main(argv=None):
     for part in a.seeds.split(","):
         lo, _, hi = part.partition("-")
         seeds.extend(range(int(lo), int(hi or lo) + 1))
-    inst = load_instance(a.data_dir, a.context, a.descriptors, a.smiles, a.require_canonical)
+    inst = load_instance(a.data_dir, a.context, a.descriptors, a.smiles, a.require_canonical,
+                         scenario=a.scenario)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=False)
     switches = Switches(context=not a.no_context, utility_feedback=not a.no_utility_feedback)
@@ -170,7 +173,7 @@ def main(argv=None):
         end = run_episode(inst, cfg, algo, switches, out / f"episode-s{s}.jsonl",
                           {"seed": s, "spec": a.algorithm})
         ends.append(end)
-        print(json.dumps({"label": LABEL, "seed": s, "status": end["status"],
+        print(json.dumps({"label": LABEL, "scenario": a.scenario, "seed": s, "status": end["status"],
                           "regret": end["scores"]["regret"]}))
     print(json.dumps({"summary": summarize(ends)}))
     return 0

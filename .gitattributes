@@ -1,6 +1,7 @@
 # Preserve Python csv-module CRLF records as exported evidence.
 *.csv text eol=crlf whitespace=cr-at-eol
 *.py text eol=lf
+*.cpp text eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.yml text eol=lf
