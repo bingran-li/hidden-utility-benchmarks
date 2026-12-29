@@ -11,7 +11,8 @@ requires-python = ">=3.12"
 dependencies = ["numpy>=2.0", "scipy>=1.14", "torch>=2.5", "botorch>=0.12", "gpytorch>=1.13"]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+test = ["pytest>=8", "openpyxl>=3.1"]
+foam = ["openpyxl>=3.1"]
 chem = ["rdkit>=2024.9"]
 
 [tool.setuptools.packages.find]

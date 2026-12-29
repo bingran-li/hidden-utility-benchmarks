@@ -156,8 +156,8 @@ class _Session:
             raise Rejected("already_evaluated", f"design {i} was already evaluated")
         self.evaluated.append(i)
         self._evaluated_set.add(i)
-        d, e, g = self.inst.f(i)
-        return {"design": i, "y": {"d": d, "E": e, "G": g}}
+        names = (p["name"] for p in getattr(self.inst, "properties", PROPERTIES))
+        return {"design": i, "y": dict(zip(names, self.inst.f(i), strict=True))}
 
     def _validate_shape(self, action, allowed: dict):
         if not isinstance(action, dict):

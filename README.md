@@ -19,6 +19,10 @@ Both pilots use 20 paired seeds, 60 attribute evaluations and a final shortlist 
 
 These are exploratory results under constructed screening utilities—not biological validation or a claim that one method always wins. No LLM experiment is included.
 
+## NRL firefighting foams
+
+The [NRL foam study report](docs/human/NRL_FOAM.md) covers 195 catalog entries, a 56-design gasoline screen and a matched 22-recipe cost study. See the [implementation guide](bench/README.md) for setup, data fields, utility formulas and evaluator examples. The [aggregate audit](results/nrl-foam/geometry.json) describes the utility landscapes. No optimization methods have been run on this benchmark.
+
 ## Redoxmers utility landscapes
 
 The [landscape report and run instructions](docs/human/REDOXMERS_LANDSCAPES.md) compare the original utility with 11 synthetic scenarios on the same 1,408 designs. The top designs range from the Pareto front to layers 19–23. The pilot results above use the original utility.

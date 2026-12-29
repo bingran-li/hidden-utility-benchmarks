@@ -1,0 +1,279 @@
+{
+  "version": "nrl-foam-v1",
+  "source": "https://doi.org/10.1021/acsomega.5c01726.s002",
+  "source_sha256": "eba4968d97e54032fb0fd4ecf3348b6275b68db0802fd301c93959b2b0256a54",
+  "formulations": 195,
+  "fire_rows": {
+    "heptane": 917,
+    "gasoline": 595
+  },
+  "auxiliary_profiles": {
+    "Formulation Surface Tension": 161,
+    "Formulation Interfacial Tension": 89,
+    "Foam Deg Time Hept 60C": 332,
+    "Foam Deg Time Gas 35C": 108
+  },
+  "coverage_by_flow": {
+    "500": 29,
+    "600": 34,
+    "900": 39,
+    "1000": 25,
+    "1200": 49,
+    "1500": 56,
+    "1800": 43,
+    "2000": 50
+  },
+  "exclusions": {
+    "reference": 14,
+    "no_unaged_gasoline_test": 118,
+    "no_complete_pair_in_window": 5,
+    "saltwater": 2
+  },
+  "sha256": {
+    "catalog.json": "32c225c78c54f2c4b7a88dc212eafaacac7f6cf32a479d4825179400dce0a7a2",
+    "private/fire.json": "18996da172e568037ee86461bef084465c0dfff43597ccb9a29167ecaab27c5d",
+    "private/auxiliary.json": "fea0b21592d252234731646752889649cb4ad535950409aa8a0ba3c232df82ff",
+    "private/responses.json": "a7e98d714d6abb1f76f25d205402446073e841312c2fc122e2b1ce42082cc0b5",
+    "private/exclusions.json": "4a3b0c2ab01b8ae35c9bba52b5d0f24249451ee08047ff3da41d4b350294eb29",
+    "private/targets.csv": "7974188c3ce99e1ae2893e71c03eac742fb1decc4d3e8c92a6282381c36d0d5a"
+  },
+  "pools": {
+    "gasoline": {
+      "designs": 56,
+      "non_extinctions": 5,
+      "multiple_eligible_trials": 14,
+      "both_targets_met": 35
+    },
+    "recipes": {
+      "designs": 22,
+      "non_extinctions": 4,
+      "multiple_eligible_trials": 6,
+      "both_targets_met": 12
+    }
+  },
+  "top_percent_including_ties": 10,
+  "scenarios": {
+    "screen": {
+      "pool": "gasoline",
+      "weight": 0.0,
+      "gated": false,
+      "maximum": 0.72649559,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 6,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 6,
+        "top_on_front": 5,
+        "top_median_depth": 1.0
+      }
+    },
+    "recipe_control": {
+      "pool": "recipes",
+      "weight": 0.0,
+      "gated": false,
+      "maximum": 0.72649559,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "discount_25": {
+      "pool": "recipes",
+      "weight": 0.25,
+      "gated": false,
+      "maximum": 0.64865678,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "discount_50": {
+      "pool": "recipes",
+      "weight": 0.5,
+      "gated": false,
+      "maximum": 0.57081797,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "discount_75": {
+      "pool": "recipes",
+      "weight": 0.75,
+      "gated": false,
+      "maximum": 0.49297915,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 2,
+        "top_median_depth": 1.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "discount_100": {
+      "pool": "recipes",
+      "weight": 1.0,
+      "gated": false,
+      "maximum": 0.41514034,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 2,
+        "top_median_depth": 1.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "procurement_25": {
+      "pool": "recipes",
+      "weight": 0.25,
+      "gated": true,
+      "maximum": 0.68772884,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "procurement_50": {
+      "pool": "recipes",
+      "weight": 0.5,
+      "gated": true,
+      "maximum": 0.64896208,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 2,
+        "top_median_depth": 1.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "procurement_75": {
+      "pool": "recipes",
+      "weight": 0.75,
+      "gated": true,
+      "maximum": 0.6254683,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 3,
+        "front_gap": 0.01527298,
+        "top_count": 3,
+        "top_on_front": 1,
+        "top_median_depth": 3.0
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 3,
+        "top_on_front": 3,
+        "top_median_depth": 1.0
+      }
+    },
+    "procurement_100": {
+      "pool": "recipes",
+      "weight": 1.0,
+      "gated": true,
+      "maximum": 0.64516129,
+      "maximizers": 1,
+      "performance": {
+        "front_size": 5,
+        "best_depth": 4,
+        "front_gap": 0.07373272,
+        "top_count": 6,
+        "top_on_front": 2,
+        "top_median_depth": 2.5
+      },
+      "performance_and_cost": {
+        "front_size": 12,
+        "best_depth": 1,
+        "front_gap": 0.0,
+        "top_count": 6,
+        "top_on_front": 5,
+        "top_median_depth": 1.0
+      }
+    }
+  }
+}
